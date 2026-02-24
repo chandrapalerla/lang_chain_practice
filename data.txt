@@ -1,0 +1,6 @@
+Importance of Juint Testing- Good  Knowledge
+Test Driven Developemt Aproach - Not Aware
+Explain  @BeforeEach, @BeforeAll (JUnit 5).- Good Knowledge
+How do you test for exceptions in JUnit? - Good Knowledge
+Describe how to test asynchronous code using JUnit- Not Aware
+Good Knowledge on Mockito framework

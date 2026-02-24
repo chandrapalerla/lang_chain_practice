@@ -1,0 +1,50 @@
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain_community.llms import Ollama
+from langchain_core.prompts import PromptTemplate
+
+loader = TextLoader("data.txt")
+documents = loader.load()
+# print(type(documents[0]))
+# print(documents[0].page_content)
+text_splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+chunks = text_splitter.split_documents(documents)
+print(chunks[0].page_content)
+embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
+)
+vectorstore = FAISS.from_documents(
+    documents=chunks,
+    embedding=embeddings
+)
+retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
+llm = Ollama(model="llama3")
+prompt = PromptTemplate(
+    input_variables=["context", "question"],
+    template="""
+Answer the question using only the context below.
+
+Context:
+{context}
+
+Question:
+{question}
+"""
+)
+
+
+def rag_query(question: str):
+    docs = retriever.get_relevant_documents(question)
+    context = "\n\n".join(d.page_content for d in docs)
+
+    final_prompt = prompt.format(
+        context=context,
+        question=question
+    )
+
+    return llm.invoke(final_prompt)
+
+response = rag_query("What is Spring Boot?")
+print(response)

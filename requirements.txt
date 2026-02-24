@@ -1,0 +1,16 @@
+flask
+ipykernel
+numpy
+pandas
+matplotlib
+seaborn
+memory-profiler
+streamlit
+scikit-learn
+langchain-community
+ollama
+langchain
+langchain-core
+sentence-transformers
+faiss-cpu
+langchain-text-splitters
